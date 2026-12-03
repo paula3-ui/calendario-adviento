@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi calendario de Adviento</title>
+<style>
+:root{--wine:#8e3154;--wine2:#64213d;--pink:#f6dce5;--pink2:#fff0f4;--gold:#c7a34d;--cream:#fffaf6;--ink:#4c303b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 12% 10%,#fff 0,transparent 34%),linear-gradient(145deg,#f7e9e9,#fff8f2 55%,#f8e2eb);font-family:Georgia,'Times New Roman',serif;color:var(--ink);padding:22px 14px 50px}
+main{max-width:760px;margin:auto;background:#fffaf8eF;border:1px solid #fff;border-radius:28px;padding:clamp(18px,4vw,34px);box-shadow:0 18px 55px #6c34401c}
+header{text-align:center;margin-bottom:22px}.eyebrow{font:600 11px/1.4 system-ui;letter-spacing:.22em;text-transform:uppercase;color:#a47779}
+h1{font-size:clamp(32px,7vw,53px);font-weight:500;font-style:italic;color:var(--wine);margin:7px 0 0}
+#subtitle{font:15px system-ui;color:#8e7779;margin-top:3px}
+.topbar{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin:18px 0 23px}
+button,.button{border:0;border-radius:999px;padding:10px 16px;font:600 13px system-ui;cursor:pointer;transition:.18s}
+.primary{background:var(--wine);color:white;box-shadow:0 4px 12px #8e31542b}.secondary{background:#f5e7eb;color:var(--wine2);border:1px solid #edd5dd}
+button:hover{transform:translateY(-1px);filter:brightness(.98)}
+#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.day{min-height:112px;position:relative;border:1px solid #f1dfe3;border-radius:18px;background:linear-gradient(145deg,#fff,#fcecf1);box-shadow:0 5px 13px #8e315410;padding:12px 7px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--wine);cursor:pointer;overflow:hidden}
+.day:nth-child(3n){background:linear-gradient(145deg,#fffdf5,#f7efd9)}.day:nth-child(4n){background:linear-gradient(145deg,#fff,#f9e3eb)}
+.day .symbol{font-size:31px;line-height:1.15}.day .num{font:bold 20px system-ui;color:var(--wine2)}.day .small{font:10px system-ui;color:#987b80}
+.day.has-content:after{content:"";position:absolute;top:7px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 3px #c7a34d20}
+.day.empty .symbol{opacity:.75}.day:focus-visible,button:focus-visible{outline:3px solid #d2a9b8;outline-offset:3px}
+.hint{text-align:center;color:#967f83;font:12px/1.5 system-ui;margin:19px 0 0}
+footer{text-align:center;font:12px system-ui;color:#a68d91;margin-top:22px}
+.overlay{display:none;position:fixed;inset:0;background:#3219238c;z-index:5;padding:16px;align-items:center;justify-content:center}
+.overlay.show{display:flex}.modal{width:min(100%,520px);max-height:90vh;overflow:auto;background:var(--cream);border-radius:24px;padding:23px;box-shadow:0 20px 70px #1d0e173d}
+.modalhead{display:flex;justify-content:space-between;align-items:center;gap:10px}.modal h2{margin:0;color:var(--wine);font-size:27px;font-style:italic;font-weight:500}.close{background:#f2e3e7;color:var(--wine);font-size:18px;padding:6px 12px}
+label{display:block;font:600 12px system-ui;color:#795965;margin:14px 0 6px}
+input[type=text],input[type=url],textarea,select{width:100%;border:1px solid #e8d4db;border-radius:12px;padding:11px 12px;background:white;color:#50333e;font:14px system-ui}
+textarea{min-height:90px;resize:vertical}input[type=file]{width:100%;font:13px system-ui;color:#775c65}
+.help{font:11px/1.45 system-ui;color:#9a8389;margin-top:5px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}.actions button{flex:1}
+#contentView{margin-top:16px;font:15px/1.6 system-ui;color:#553b45;overflow-wrap:anywhere}
+#contentView img{display:block;max-width:100%;max-height:52vh;object-fit:contain;border-radius:14px;margin:12px auto}
+#contentView audio{width:100%;margin:12px 0}#contentView a{color:var(--wine);font-weight:600}
+.memory-map{background:#fffaf4;border:1px solid #ead8c7;border-radius:18px;padding:10px;box-shadow:0 6px 20px #8e315410}
+.memory-map svg{display:block;width:100%;height:auto}
+.map-intro{text-align:center;color:#8e3154;font:italic 19px Georgia,serif;padding:10px 0 4px}
+.map-intro span{color:#bd6b82}
+.map-note{text-align:center;color:#9a7d80;font:italic 12px/1.5 Georgia,serif;padding:8px 8px 4px}
+.emptymsg{padding:18px;background:#fff0f4;border-radius:14px;text-align:center;color:#997a84;font:14px system-ui}
+#status{font:12px system-ui;color:#8d737b;min-height:18px;margin-top:10px}
+@media(max-width:480px){body{padding:12px 8px 30px}main{padding:17px 12px;border-radius:22px}#grid{gap:8px}.day{min-height:94px;border-radius:14px;padding:8px 3px}.day .symbol{font-size:26px}.day .num{font-size:18px}.day .small{font-size:9px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="eyebrow">24 pequeños momentos de diciembre</div>
+ <h1 id="mainTitle">Para ti, con cariño ♥</h1>
+ <div id="subtitle">Tu calendario de Adviento · Diciembre 2026</div>
+</header>
+<div class="topbar">
+ <button class="primary" id="editMode">✎ Personalizar calendario</button>
+ <button class="secondary" id="titleBtn">Cambiar título</button>
+</div>
+<section id="grid" aria-label="Calendario de Adviento"></section>
+<p class="hint" id="hint">Toca una casilla para descubrir su sorpresa. Entra en «Personalizar» para preparar cada día.</p>
+<footer>Hecho con cariño ✨</footer>
+</main>
+
+<div class="overlay" id="overlay">
+ <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modalhead"><h2 id="modalTitle">Día 1 de diciembre</h2><button class="close" id="close" aria-label="Cerrar">×</button></div>
+  <div id="editor">
+   <label for="kind">¿Qué sorpresa quieres poner?</label>
+   <select id="kind">
+    <option value="map">🗺️ Mapa ilustrado de nuestros recuerdos</option><option value="text">💌 Mensaje o carta</option><option value="photo">📸 Foto</option><option value="audio">🎧 Audio</option><option value="link">🎵 Enlace (canción, vídeo…)</option>
+   </select>
+   <label for="entryTitle">Título de la sorpresa</label><input id="entryTitle" type="text" placeholder="Ej. Una canción para ti">
+   <div id="mapFields" hidden><div class="help">El mapa ilustrado de vuestros 8 lugares ya viene preparado para el día 24. Puedes conservarlo o elegir otro tipo de sorpresa.</div></div>
+   <div id="textFields"><label for="entryText">Tu mensaje</label><textarea id="entryText" placeholder="Escribe aquí tu sorpresa…"></textarea></div>
+   <div id="fileFields" hidden><label id="fileLabel" for="entryFile">Elige una foto</label><input id="entryFile" type="file" accept="image/*"><div class="help">El archivo se guarda en este navegador, no se sube a internet.</div></div>
+   <div id="linkFields" hidden><label for="entryUrl">Pega el enlace</label><input id="entryUrl" type="url" placeholder="https://…"><div class="help">Puedes pegar un enlace de Spotify, YouTube u otra página.</div></div>
+   <div class="actions"><button class="primary" id="save">Guardar sorpresa</button><button class="secondary" id="clear">Vaciar día</button></div>
+  </div>
+  <div id="viewer" hidden><div id="contentView"></div><div class="actions"><button class="secondary" id="backEdit">Editar este día</button></div></div>
+  <div id="status" role="status"></div>
+ </div>
+</div>
+<script>
+const DB='adviento-personalizado-v1', STORE='days';
+let db, current=1, editing=false, entries={};
+const $=id=>document.getElementById(id);
+const symbols=['🎁','🎀','⭐','💝','🧦','💌','❄️','🎄','🕯️','🍬','🔔','🌟'];
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'day'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function readAll(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function put(item){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(item);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function remove(day){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(day);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
+function render(){const grid=$('grid');grid.innerHTML='';for(let d=1;d<=24;d++){const item=entries[d];const b=document.createElement('button');b.className='day '+(item?'has-content':'empty');b.innerHTML=`<span class="symbol">${symbols[(d-1)%symbols.length]}</span><span class="num">${d}</span><span class="small">${item?'Sorpresa preparada':'Se abre el '+d+' dic'}</span>`;b.setAttribute('aria-label',`Día ${d}${item?', con sorpresa':''}`);b.onclick=()=>openDay(d);grid.appendChild(b)}}
+function openDay(d){current=d;$('modalTitle').textContent=`Día ${d} de diciembre`; $('overlay').classList.add('show');$('status').textContent='';if(editing)showEditor();else showViewer()}
+function showEditor(){const item=entries[current]||{};$('editor').hidden=false;$('viewer').hidden=true;$('kind').value=item.kind||'text';$('entryTitle').value=item.title||'';$('entryText').value=item.text||'';$('entryUrl').value=item.url||'';$('entryFile').value='';updateFields();$('status').textContent=item.file?'Ya hay un archivo guardado. Si eliges otro, lo reemplazarás.':''}
+function updateFields(){const k=$('kind').value;$('mapFields').hidden=k!=='map';$('textFields').hidden=k!=='text';$('fileFields').hidden=!(k==='photo'||k==='audio');$('linkFields').hidden=k!=='link';$('fileLabel').textContent=k==='photo'?'Elige una foto':'Elige un audio';$('entryFile').accept=k==='photo'?'image/*':'audio/*'}
+function illustratedMap(){return `
+    <div class="memory-map">
+      <div class="map-intro">Ocho lugares, mil recuerdos <span>♥</span></div>
+      <svg viewBox="0 0 640 610" role="img" aria-label="Mapa ilustrado con cinco lugares de Italia y tres de España">
+        <defs>
+          <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#fffaf0"/><stop offset="1" stop-color="#f8e4e9"/></linearGradient>
+          <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <rect x="8" y="8" width="624" height="594" rx="28" fill="url(#paper)" stroke="#d8bd8a" stroke-width="2"/>
+        <path d="M25 92 Q150 20 285 86 T615 72 M25 530 Q160 585 310 520 T615 540" fill="none" stroke="#ead7d0" stroke-width="2" stroke-dasharray="5 9"/>
+        <text x="320" y="52" text-anchor="middle" fill="#8e3154" font-family="Georgia,serif" font-size="29" font-style="italic">Nuestro mapa de recuerdos</text>
+        <text x="320" y="78" text-anchor="middle" fill="#a78373" font-family="Arial,sans-serif" font-size="12" letter-spacing="3">ITALIA · ESPAÑA · JUNTOS</text>
+
+        <rect x="28" y="108" width="584" height="220" rx="20" fill="#fffdf8" stroke="#eedbd5"/>
+        <text x="52" y="142" fill="#98733f" font-family="Georgia,serif" font-size="23" font-style="italic">Italia</text>
+        <path d="M95 202 C140 162 185 178 225 205 S300 244 350 196 S430 173 505 213" fill="none" stroke="#c99aab" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round"/>
+        <path d="M330 155 C345 174 358 187 371 203 C384 220 393 238 405 260" fill="none" stroke="#c99aab" stroke-width="3" stroke-dasharray="5 8"/>
+        <g fill="#fff" stroke="#d5a5b2" stroke-width="2">
+          <circle cx="95" cy="202" r="13"/><circle cx="225" cy="205" r="13"/><circle cx="350" cy="196" r="13"/><circle cx="405" cy="260" r="13"/><circle cx="505" cy="213" r="13"/>
+        </g>
+        <g fill="#a13e61" font-family="Arial,sans-serif" font-size="11" font-weight="bold" text-anchor="middle">
+          <text x="95" y="206">♥</text><text x="225" y="209">♥</text><text x="350" y="200">♥</text><text x="405" y="264">♥</text><text x="505" y="217">♥</text>
+        </g>
+        <g fill="#68434d" font-family="Arial,sans-serif" font-size="14" text-anchor="middle">
+          <text x="95" y="231">Milán</text><text x="225" y="234">Navigli</text><text x="350" y="225">Como</text><text x="405" y="286">Varenna</text><text x="505" y="242">Bérgamo</text>
+        </g>
+        <g fill="#d8c49a" opacity=".55"><path d="M55 275 q35 -22 66 0 t66 0" fill="none" stroke="#d8c49a" stroke-width="3"/><path d="M475 280 q35 -22 66 0" fill="none" stroke="#d8c49a" stroke-width="3"/></g>
+        <text x="320" y="310" text-anchor="middle" fill="#b38e7b" font-family="Georgia,serif" font-size="13" font-style="italic">Un paseo entre canales, lagos y calles bonitas</text>
+
+        <rect x="28" y="348" width="584" height="225" rx="20" fill="#fffdf8" stroke="#eedbd5"/>
+        <text x="52" y="383" fill="#98733f" font-family="Georgia,serif" font-size="23" font-style="italic">España</text>
+        <path d="M145 455 C230 420 300 492 390 452 S490 437 535 495" fill="none" stroke="#c99aab" stroke-width="3" stroke-dasharray="5 8" stroke-linecap="round"/>
+        <g fill="#fff" stroke="#d5a5b2" stroke-width="2"><circle cx="145" cy="455" r="14"/><circle cx="390" cy="452" r="14"/><circle cx="535" cy="495" r="14"/></g>
+        <g fill="#a13e61" font-family="Arial,sans-serif" font-size="11" font-weight="bold" text-anchor="middle"><text x="145" y="459">♥</text><text x="390" y="456">♥</text><text x="535" y="499">♥</text></g>
+        <g fill="#68434d" font-family="Arial,sans-serif" font-size="14" text-anchor="middle"><text x="145" y="483">Altea</text><text x="390" y="480">Cullera</text><text x="535" y="523">Peñíscola</text></g>
+        <text x="320" y="548" text-anchor="middle" fill="#b38e7b" font-family="Georgia,serif" font-size="13" font-style="italic">Rincones de mar que guardamos en el corazón</text>
+        <g fill="#c6a14e" font-size="18"><text x="43" y="178">✦</text><text x="575" y="170">✧</text><text x="575" y="420">✦</text><text x="64" y="525">✧</text></g>
+      </svg>
+      <div class="map-note">Un mapa ilustrado y decorativo, no a escala. Cada corazón guarda uno de vuestros destinos. 💗</div>
+    </div>`}
+function showViewer(){ $('editor').hidden=true;$('viewer').hidden=false;const item=entries[current],v=$('contentView');v.innerHTML='';if(!item){v.innerHTML='<div class="emptymsg">Esta ventanita todavía guarda una sorpresa… 💗</div>';return}
+ if(item.kind==='map'){v.innerHTML=illustratedMap();return}if(item.title){const h=document.createElement('h3');h.textContent=item.title;h.style.color='var(--wine)';v.appendChild(h)}
+ if(item.kind==='text'){const p=document.createElement('p');p.style.whiteSpace='pre-wrap';p.textContent=item.text||'';v.appendChild(p)}
+ if(item.kind==='link'){const a=document.createElement('a');a.href=item.url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Abrir mi sorpresa ↗';v.appendChild(a)}
+ if(item.kind==='photo'&&item.file){const img=document.createElement('img');img.src=URL.createObjectURL(item.file);img.alt=item.title||'Foto sorpresa';v.appendChild(img)}
+ if(item.kind==='audio'&&item.file){const audio=document.createElement('audio');audio.controls=true;audio.src=URL.createObjectURL(item.file);v.appendChild(audio)}
+}
+$('kind').onchange=updateFields;$('close').onclick=()=>$('overlay').classList.remove('show');$('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')};
+$('editMode').onclick=()=>{editing=!editing;$('editMode').textContent=editing?'✓ Terminar edición':'✎ Personalizar calendario';$('hint').textContent=editing?'Toca cualquier día para añadir o cambiar su sorpresa.':'Toca una casilla para descubrir su sorpresa.';};
+$('backEdit').onclick=()=>showEditor();
+$('save').onclick=async()=>{const kind=$('kind').value;const old=entries[current]||{};const item={day:current,kind,title:$('entryTitle').value.trim(),text:kind==='text'?$('entryText').value:'',url:kind==='link'?$('entryUrl').value.trim():'',file:old.file||null};if((kind==='photo'||kind==='audio')&&$('entryFile').files[0])item.file=$('entryFile').files[0];if((kind==='photo'||kind==='audio')&&!item.file){$('status').textContent='Elige un archivo para esta sorpresa.';return}if(kind==='link'&&!item.url){$('status').textContent='Pega el enlace que quieres compartir.';return}try{await put(item);entries[current]=item;render();$('status').textContent='¡Sorpresa guardada!';showViewer()}catch(e){$('status').textContent='No se ha podido guardar. Prueba con un archivo más pequeño.'}};
+$('clear').onclick=async()=>{await remove(current);delete entries[current];render();$('status').textContent='Día vaciado.';showViewer()};
+$('titleBtn').onclick=()=>{const name=prompt('¿Qué título quieres que aparezca?',$('mainTitle').textContent);if(name!==null&&name.trim()){$('mainTitle').textContent=name.trim();localStorage.setItem('adv-title',name.trim())}};
+(async()=>{try{db=await openDB();for(const item of await readAll())entries[item.day]=item;if(!entries[24])entries[24]={day:24,kind:'map',title:'Nuestro mapa de recuerdos'};const title=localStorage.getItem('adv-title');if(title)$('mainTitle').textContent=title;render()}catch(e){$('grid').innerHTML='<p>No se pudo iniciar el almacenamiento de este navegador.</p>'}})();
+</script>
+</body></html>
