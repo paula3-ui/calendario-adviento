@@ -318,77 +318,87 @@ $('editMode').onclick=()=>{editing=!editing;$('editMode').textContent=editing?'�
 $('backEdit').onclick=()=>showEditor();
 
 // ALMACENAMIENTO PERMANENTE DEL CALENDARIO
-let dbPromise;
 
-function openDB() {
-  if (dbPromise) return dbPromise;
+$('save').onclick = async () => {
+  const kind = $('kind').value;
+  const old = entries[current] || {};
 
-  dbPromise = new Promise((resolve, reject) => {
-    const request = indexedDB.open('MiCalendarioAdviento', 1);
+  const item = {
+    day: current,
+    kind,
+    title: $('entryTitle').value.trim(),
+    text: kind === 'text' ? $('entryText').value : '',
+    url: kind === 'link' ? $('entryUrl').value.trim() : '',
+    file: old.kind === kind ? old.file || null : null,
+    image: old.kind === kind ? old.image || '' : ''
+  };
 
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains('entries')) {
-        db.createObjectStore('entries', { keyPath: 'day' });
-      }
-    };
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-
-  return dbPromise;
-}
-
-async function put(item) {
-  const db = await openDB();
-
-  return new Promise((resolve, reject) => {
-    const tx = db.transaction('entries', 'readwrite');
-    tx.objectStore('entries').put(item);
-
-    tx.oncomplete = resolve;
-    tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error);
-  });
-}
-
-async function remove(day) {
-  // Guardamos una marca para que no reaparezca
-  // la sorpresa original al volver a abrir la página.
-  await put({ day, deleted: true });
-}
-
-async function restoreCalendar() {
-  const db = await openDB();
-
-  const saved = await new Promise((resolve, reject) => {
-    const tx = db.transaction('entries', 'readonly');
-    const request = tx.objectStore('entries').getAll();
-
-    request.onsuccess = () => resolve(request.result);
-    request.onerror = () => reject(request.error);
-  });
-
-  saved.forEach(item => {
-    if (item.deleted) {
-      delete entries[item.day];
-    } else {
-      entries[item.day] = item;
-    }
-  });
-
-  // Recuperar el título personalizado
-  const savedTitle = localStorage.getItem('adv-title');
-
-  if (savedTitle) {
-    $('mainTitle').textContent = savedTitle;
+  if (
+    (kind === 'photo' || kind === 'audio') &&
+    $('entryFile').files[0]
+  ) {
+    item.file = $('entryFile').files[0];
+    item.image = '';
   }
 
-  render();
-}
+  if (
+    (kind === 'photo' || kind === 'audio') &&
+    !item.file
+  ) {
+    $('status').textContent =
+      'Elige un archivo para esta sorpresa.';
+    return;
+  }
+
+  if (kind === 'link' && !item.url) {
+    $('status').textContent =
+      'Pega el enlace que quieres compartir.';
+    return;
+  }
+
+  try {
+    await put(item);
+
+    entries[current] = item;
+    render();
+
+    $('status').textContent =
+      '¡Sorpresa guardada correctamente! ❤️';
+
+    showViewer();
+
+  } catch (error) {
+    $('status').textContent =
+      'No se ha podido guardar. Comprueba el almacenamiento.';
+  }
+};
+
+$('clear').onclick = async () => {
+  try {
+    await remove(current);
+
+    delete entries[current];
+
+    render();
+
+    $('status').textContent = 'Día vaciado correctamente.';
+
+    showViewer();
+
+  } catch (error) {
+    $('status').textContent =
+      'No se ha podido vaciar el día.';
+  }
+};
 
 $('titleBtn').onclick=()=>{const name=prompt('¿Qué título quieres que aparezca?',$('mainTitle').textContent);if(name!==null&&name.trim()){$('mainTitle').textContent=name.trim();localStorage.setItem('adv-title',name.trim())}};
-render();
+restoreCalendar().catch(error => {
+  console.error('Error al recuperar el calendario:', error);
+
+  $('status').textContent =
+    'No se han podido recuperar los datos guardados.';
+
+  render();
+});
 </script>
 </body></html>
