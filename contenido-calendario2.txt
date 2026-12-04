@@ -36,9 +36,9 @@ image:"dia4.jpg"
 },
 
 5:{
-kind:"link",
-title:"Una canción para ti",
-url:"https://open.spotify.com/intl-es/track/1O4S7iSaxFJh6SuUvFrdvJ"
+  kind:"link",
+  title:"Una canción para ti",
+  url:"https://open.spotify.com/intl-es/track/1O4S7iSaxFJh6SuUvFrdvJ"
 },
 
 6:{
@@ -58,10 +58,11 @@ Y es que, sin buscarlo y sin esperarlo, acabaste siendo mi mejor casualidad. ❤
 },
 
 7:{
-kind:"link",
-title:"Canción especial",
-url:"https://open.spotify.com/intl-es/track/4fhXWfuztdP0uqPINbF7bs"
+  kind:"link",
+  title:"Canción especial",
+  url:"https://open.spotify.com/intl-es/track/4fhXWfuztdP0uqPINbF7bs"
 },
+
 
 8:{
 kind:"photo",
@@ -76,9 +77,9 @@ image:"dia9.jpg"
 },
 
 10:{
-kind:"link",
-title:"Escúchala y piensa en nosotros",
-url:"https://open.spotify.com/intl-es/track/38Z39lUY4mtgDy5DygEPPC"
+  kind:"link",
+  title:"Escúchala y piensa en nosotros",
+  url:"https://open.spotify.com/intl-es/track/38Z39lUY4mtgDy5DygEPPC"
 },
 
 11:{
@@ -108,9 +109,9 @@ text:`Felices 4 meses, amor ❤️`
 },
 
 14:{
-kind:"link",
-title:"Dale al play",
-url:"https://open.spotify.com/intl-es/track/172YRaBrecw8yp15qJhnzd"
+  kind:"link",
+  title:"Dale al play",
+  url:"https://open.spotify.com/intl-es/track/172YRaBrecw8yp15qJhnzd"
 },
 
 15:{
@@ -120,9 +121,9 @@ image:"dia15.jpg"
 },
 
 16:{
-kind:"link",
-title:"Una canción para escucharnos",
-url:"https://open.spotify.com/intl-es/track/3bi1trbFYXsG4J1YqPEB4B"
+  kind:"link",
+  title:"Una canción para escucharnos",
+  url:"https://open.spotify.com/intl-es/track/3bi1trbFYXsG4J1YqPEB4B"
 },
 
 17:{
@@ -140,15 +141,15 @@ Que te vaya súper bien hoy ❤️`
 },
 
 19:{
-kind:"link",
-title:"Una canción para nosotros",
-url:"https://open.spotify.com/intl-es/track/64N5BvavEYBpPoUXglzTQL"
+  kind:"link",
+  title:"Una canción para nosotros",
+  url:"https://open.spotify.com/intl-es/track/64N5BvavEYBpPoUXglzTQL"
 },
 
 20:{
-kind:"link",
-title:"Otra canción para nuestra historia",
-url:"https://open.spotify.com/intl-es/track/337dYcjgLuY2Y9Csd2f8gD"
+  kind:"link",
+  title:"Otra canción para nuestra historia",
+  url:"https://open.spotify.com/intl-es/track/337dYcjgLuY2Y9Csd2f8gD"
 },
 
 21:{
@@ -164,9 +165,9 @@ image:"dia22.jpg"
 },
 
 23:{
-kind:"link",
-title:"La última canción antes de Navidad",
-url:"https://open.spotify.com/intl-es/track/6aWKjqvFULsZhpF8Nugfeu"
+  kind:"link",
+  title:"La última canción antes de Navidad",
+  url:"https://open.spotify.com/intl-es/track/6aWKjqvFULsZhpF8Nugfeu"
 },
 
 24:{
