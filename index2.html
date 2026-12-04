@@ -81,7 +81,185 @@ textarea{min-height:90px;resize:vertical}input[type=file]{width:100%;font:13px s
 </div>
 <script>
 const DB='adviento-personalizado-v1', STORE='days';
-let db, current=1, editing=false, entries={};
+let db, current=1, editing=false, 
+ entries={const entries = {
+1:{
+kind:"text",
+title:"Siete razones por las que te elijo",
+text:`1. Porque contigo hasta los días más normales se convierten en especiales.
+
+2. Porque me haces feliz con cosas tan pequeñas que a veces ni te das cuenta.
+
+3. Porque me encanta descubrir sitios nuevos y crear recuerdos contigo.
+
+4. Porque eres la persona con la que quiero compartir mis momentos favoritos.
+
+5. Porque tu forma de ser hace que seas alguien único para mí.
+
+6. Porque contigo puedo ser yo misma sin tener que fingir nada.
+
+7. Porque, entre tantas personas en el mundo, mi corazón te elige a ti cada día.`
+},
+
+2:{
+kind:"link",
+title:"Perfect",
+url:"https://open.spotify.com/intl-es/track/57ND119bD1fI0pkxH8sH05"
+},
+
+3:{
+kind:"photo",
+title:"Una de mis fotos favoritas",
+image:"dia3.jpg"
+},
+
+4:{
+kind:"photo",
+title:"Mi lugar favorito",
+image:"dia4.jpg"
+},
+
+5:{
+  kind:"link",
+  title:"Una canción para ti",
+  url:"https://open.spotify.com/intl-es/track/1O4S7iSaxFJh6SuUvFrdvJ"
+},
+
+6:{
+kind:"text",
+title:"Mi mejor casualidad",
+text:`Y pensar que todo empezó aquel 6 de febrero…
+
+Hace ya casi 10 meses que, sin pensarlo, te vi.
+
+En aquel momento no sabía quién eras, ni podía imaginar lo importante que acabarías siendo para mí.
+
+Eras simplemente alguien que apareció en mi camino, sin saber que terminarías convirtiéndote en una de las personas más especiales de mi vida.
+
+Nunca me habría imaginado que aquel encuentro, que parecía uno más, acabaría siendo algo tan bonito.
+
+Y es que, sin buscarlo y sin esperarlo, acabaste siendo mi mejor casualidad. ❤️`
+},
+
+7:{
+  kind:"link",
+  title:"Canción especial",
+  url:"https://open.spotify.com/intl-es/track/4fhXWfuztdP0uqPINbF7bs"
+},
+
+
+8:{
+kind:"photo",
+title:"Tú y yo",
+image:"dia8.jpg"
+},
+
+9:{
+kind:"photo",
+title:"Un recuerdo para guardar siempre",
+image:"dia9.jpg"
+},
+
+10:{
+  kind:"link",
+  title:"Escúchala y piensa en nosotros",
+  url:"https://open.spotify.com/intl-es/track/38Z39lUY4mtgDy5DygEPPC"
+},
+
+11:{
+kind:"text",
+title:"Pregunta importantísima",
+text:`¿Me quiero ir contigo a...?
+
+A) Roma
+
+B) Milán
+
+C) Todas las opciones son correctas porque yo me quiero ir contigo a cualquier lado ❤️
+
+✅ Respuesta correcta: C`
+},
+
+12:{
+kind:"photo",
+title:"Mi persona favorita",
+image:"dia12.jpg"
+},
+
+13:{
+kind:"text",
+title:"Felices 4 meses, amor",
+text:`Felices 4 meses, amor ❤️`
+},
+
+14:{
+  kind:"link",
+  title:"Dale al play",
+  url:"https://open.spotify.com/intl-es/track/172YRaBrecw8yp15qJhnzd"
+},
+
+15:{
+kind:"photo",
+title:"Los recuerdos que me regalas",
+image:"dia15.jpg"
+},
+
+16:{
+  kind:"link",
+  title:"Una canción para escucharnos",
+  url:"https://open.spotify.com/intl-es/track/3bi1trbFYXsG4J1YqPEB4B"
+},
+
+17:{
+kind:"photo",
+title:"Hogar",
+image:"dia17.jpg"
+},
+
+18:{
+kind:"text",
+title:"Te amo",
+text:`Te amo.
+
+Que te vaya súper bien hoy ❤️`
+},
+
+19:{
+  kind:"link",
+  title:"Una canción para nosotros",
+  url:"https://open.spotify.com/intl-es/track/64N5BvavEYBpPoUXglzTQL"
+},
+
+20:{
+  kind:"link",
+  title:"Otra canción para nuestra historia",
+  url:"https://open.spotify.com/intl-es/track/337dYcjgLuY2Y9Csd2f8gD"
+},
+
+21:{
+kind:"text",
+title:"Nuestras primeras Navidades",
+text:`Nuestras primeras Navidades juntos 🎄❤️`
+},
+
+22:{
+kind:"photo",
+title:"Mi sitio favorito",
+image:"dia22.jpg"
+},
+
+23:{
+  kind:"link",
+  title:"La última canción antes de Navidad",
+  url:"https://open.spotify.com/intl-es/track/6aWKjqvFULsZhpF8Nugfeu"
+},
+
+24:{
+kind:"photo",
+title:"Nuestro mapa de recuerdos",
+image:"mapa24.jpg"
+}
+};
 const $=id=>document.getElementById(id);
 const symbols=['🎁','🎀','⭐','💝','🧦','💌','❄️','🎄','🕯️','🍬','🔔','🌟'];
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'day'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
