@@ -316,8 +316,78 @@ function showViewer(){ $('editor').hidden=true;$('viewer').hidden=false;const it
 $('kind').onchange=updateFields;$('close').onclick=()=>$('overlay').classList.remove('show');$('overlay').onclick=e=>{if(e.target===$('overlay'))$('overlay').classList.remove('show')};
 $('editMode').onclick=()=>{editing=!editing;$('editMode').textContent=editing?'✓ Terminar edición':'✎ Personalizar calendario';$('hint').textContent=editing?'Toca cualquier día para añadir o cambiar su sorpresa.':'Toca una casilla para descubrir su sorpresa.';};
 $('backEdit').onclick=()=>showEditor();
-$('save').onclick=async()=>{const kind=$('kind').value;const old=entries[current]||{};const item={day:current,kind,title:$('entryTitle').value.trim(),text:kind==='text'?$('entryText').value:'',url:kind==='link'?$('entryUrl').value.trim():'',file:old.file||null};if((kind==='photo'||kind==='audio')&&$('entryFile').files[0])item.file=$('entryFile').files[0];if((kind==='photo'||kind==='audio')&&!item.file){$('status').textContent='Elige un archivo para esta sorpresa.';return}if(kind==='link'&&!item.url){$('status').textContent='Pega el enlace que quieres compartir.';return}try{await put(item);entries[current]=item;render();$('status').textContent='¡Sorpresa guardada!';showViewer()}catch(e){$('status').textContent='No se ha podido guardar. Prueba con un archivo más pequeño.'}};
-$('clear').onclick=async()=>{await remove(current);delete entries[current];render();$('status').textContent='Día vaciado.';showViewer()};
+
+// ALMACENAMIENTO PERMANENTE DEL CALENDARIO
+let dbPromise;
+
+function openDB() {
+  if (dbPromise) return dbPromise;
+
+  dbPromise = new Promise((resolve, reject) => {
+    const request = indexedDB.open('MiCalendarioAdviento', 1);
+
+    request.onupgradeneeded = () => {
+      const db = request.result;
+      if (!db.objectStoreNames.contains('entries')) {
+        db.createObjectStore('entries', { keyPath: 'day' });
+      }
+    };
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+
+  return dbPromise;
+}
+
+async function put(item) {
+  const db = await openDB();
+
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction('entries', 'readwrite');
+    tx.objectStore('entries').put(item);
+
+    tx.oncomplete = resolve;
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
+async function remove(day) {
+  // Guardamos una marca para que no reaparezca
+  // la sorpresa original al volver a abrir la página.
+  await put({ day, deleted: true });
+}
+
+async function restoreCalendar() {
+  const db = await openDB();
+
+  const saved = await new Promise((resolve, reject) => {
+    const tx = db.transaction('entries', 'readonly');
+    const request = tx.objectStore('entries').getAll();
+
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+
+  saved.forEach(item => {
+    if (item.deleted) {
+      delete entries[item.day];
+    } else {
+      entries[item.day] = item;
+    }
+  });
+
+  // Recuperar el título personalizado
+  const savedTitle = localStorage.getItem('adv-title');
+
+  if (savedTitle) {
+    $('mainTitle').textContent = savedTitle;
+  }
+
+  render();
+}
+
 $('titleBtn').onclick=()=>{const name=prompt('¿Qué título quieres que aparezca?',$('mainTitle').textContent);if(name!==null&&name.trim()){$('mainTitle').textContent=name.trim();localStorage.setItem('adv-title',name.trim())}};
 render();
 </script>
