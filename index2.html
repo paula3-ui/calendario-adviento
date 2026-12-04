@@ -80,10 +80,9 @@ textarea{min-height:90px;resize:vertical}input[type=file]{width:100%;font:13px s
  </div>
 </div>
 <script>
-const DB='adviento-personalizado-v1', STORE='days';
-let db, current=1, editing=false, 
+let current=1, editing=false;
 
- entries={const entries = {
+const entries = {
 1:{
 kind:"text",
 title:"Siete razones por las que te elijo",
@@ -324,6 +323,6 @@ $('backEdit').onclick=()=>showEditor();
 $('save').onclick=async()=>{const kind=$('kind').value;const old=entries[current]||{};const item={day:current,kind,title:$('entryTitle').value.trim(),text:kind==='text'?$('entryText').value:'',url:kind==='link'?$('entryUrl').value.trim():'',file:old.file||null};if((kind==='photo'||kind==='audio')&&$('entryFile').files[0])item.file=$('entryFile').files[0];if((kind==='photo'||kind==='audio')&&!item.file){$('status').textContent='Elige un archivo para esta sorpresa.';return}if(kind==='link'&&!item.url){$('status').textContent='Pega el enlace que quieres compartir.';return}try{await put(item);entries[current]=item;render();$('status').textContent='¡Sorpresa guardada!';showViewer()}catch(e){$('status').textContent='No se ha podido guardar. Prueba con un archivo más pequeño.'}};
 $('clear').onclick=async()=>{await remove(current);delete entries[current];render();$('status').textContent='Día vaciado.';showViewer()};
 $('titleBtn').onclick=()=>{const name=prompt('¿Qué título quieres que aparezca?',$('mainTitle').textContent);if(name!==null&&name.trim()){$('mainTitle').textContent=name.trim();localStorage.setItem('adv-title',name.trim())}};
-(async()=>{try{db=await openDB();for(const item of await readAll())entries[item.day]=item;if(!entries[24])entries[24]={day:24,kind:'map',title:'Nuestro mapa de recuerdos'};const title=localStorage.getItem('adv-title');if(title)$('mainTitle').textContent=title;render()}catch(e){$('grid').innerHTML='<p>No se pudo iniciar el almacenamiento de este navegador.</p>'}})();
+render();
 </script>
 </body></html>
