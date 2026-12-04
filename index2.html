@@ -262,10 +262,6 @@ image:"mapa24.jpg"
 };
 const $=id=>document.getElementById(id);
 const symbols=['🎁','🎀','⭐','💝','🧦','💌','❄️','🎄','🕯️','🍬','🔔','🌟'];
-function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'day'});r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function readAll(){return new Promise((resolve,reject)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function put(item){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).put(item);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
-function remove(day){return new Promise((resolve,reject)=>{const r=db.transaction(STORE,'readwrite').objectStore(STORE).delete(day);r.onsuccess=resolve;r.onerror=()=>reject(r.error)})}
 function render(){const grid=$('grid');grid.innerHTML='';for(let d=1;d<=24;d++){const item=entries[d];const b=document.createElement('button');b.className='day '+(item?'has-content':'empty');b.innerHTML=`<span class="symbol">${symbols[(d-1)%symbols.length]}</span><span class="num">${d}</span><span class="small">${item?'Sorpresa preparada':'Se abre el '+d+' dic'}</span>`;b.setAttribute('aria-label',`Día ${d}${item?', con sorpresa':''}`);b.onclick=()=>openDay(d);grid.appendChild(b)}}
 function openDay(d){current=d;$('modalTitle').textContent=`Día ${d} de diciembre`; $('overlay').classList.add('show');$('status').textContent='';if(editing)showEditor();else showViewer()}
 function showEditor(){const item=entries[current]||{};$('editor').hidden=false;$('viewer').hidden=true;$('kind').value=item.kind||'text';$('entryTitle').value=item.title||'';$('entryText').value=item.text||'';$('entryUrl').value=item.url||'';$('entryFile').value='';updateFields();$('status').textContent=item.file?'Ya hay un archivo guardado. Si eliges otro, lo reemplazarás.':''}
